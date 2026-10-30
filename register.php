@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Register - Smart Hospital Management System</title>
 
         <link rel="stylesheet"
-            href="/Smart_Hospital_Management_System/HMS/smart-hospital/assets/css/style.css">
+            href="/Smart_Hospital_Management_System/smart-hospital/assets/css/style.css">
 
 </head>
 
@@ -396,7 +396,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </div>
 
 
-<script src="/Smart_Hospital_Management_System/HMS/smart-hospital/assets/js/script.js"></script>
+<script src="/Smart_Hospital_Management_System/smart-hospital/assets/js/script.js"></script>
 
 </body>
 

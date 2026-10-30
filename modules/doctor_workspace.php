@@ -148,7 +148,7 @@ while ($row = $medicine_result->fetch_assoc()) $medicines[] = $row;
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Doctor Workspace - Smart Hospital</title>
-	<link rel="stylesheet" href="/Smart_Hospital_Management_System/HMS/smart-hospital/assets/css/style.css">
+	<link rel="stylesheet" href="/Smart_Hospital_Management_System/smart-hospital/assets/css/style.css">
 	<style>
 		.workspace { max-width: 1180px; margin: 0 auto; padding: 34px 24px 60px; }
 		.workspace-heading { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:24px; }

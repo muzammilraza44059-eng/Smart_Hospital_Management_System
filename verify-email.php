@@ -25,7 +25,7 @@ if (!$verified) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Email Verification - Smart Hospital</title>
-    <link rel="stylesheet" href="/Smart_Hospital_Management_System/HMS/smart-hospital/assets/css/style.css">
+    <link rel="stylesheet" href="/Smart_Hospital_Management_System/smart-hospital/assets/css/style.css">
 </head>
 <body class="auth-body">
     <main class="auth-container">

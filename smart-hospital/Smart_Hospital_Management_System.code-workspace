@@ -1,13 +1,13 @@
 {
 	"folders": [
 		{
-			"path": "../../../Muzammil-classes"
+			"path": "../../Muzammil-classes"
 		},
 		{
-			"path": "../../../webalizer"
+			"path": "../../webalizer"
 		},
 		{
-			"path": "../../../xampp"
+			"path": "../../xampp"
 		}
 	],
 	"settings": {

@@ -17,7 +17,7 @@ $user_role = $_SESSION['user_role'] ?? 'patient';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Telemedicine - Smart Hospital</title>
-    <link rel="stylesheet" href="/Smart_Hospital_Management_System/HMS/smart-hospital/assets/css/style.css">
+    <link rel="stylesheet" href="/Smart_Hospital_Management_System/smart-hospital/assets/css/style.css">
     <style>
         .module-container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
         .module-section { background: white; border-radius: 8px; padding: 30px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
