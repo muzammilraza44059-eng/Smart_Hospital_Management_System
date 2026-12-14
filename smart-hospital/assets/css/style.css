@@ -77,19 +77,23 @@ a {
     z-index: 1000;
 }
 
-.nav-menu {
+.nav-menu,
+.navbar nav {
     display: flex;
     gap: 30px;
 }
 
-.nav-menu a {
+.nav-menu a,
+.navbar nav a {
     color: #596579;
     font-size: 15px;
     font-weight: 500;
 }
 
 .nav-menu a:hover,
-.nav-menu a.active {
+.nav-menu a.active,
+.navbar nav a:hover,
+.navbar nav a.active {
     color: #1769aa;
 }
 
@@ -744,6 +748,23 @@ footer p {
 
 /* ================= RESPONSIVE ================= */
 
+@media (min-width: 1200px) {
+    .hero,
+    .about-section,
+    .contact-section {
+        padding-left: max(7%, calc((100vw - 1400px) / 2));
+        padding-right: max(7%, calc((100vw - 1400px) / 2));
+    }
+
+    .hero-card {
+        width: 390px;
+    }
+
+    .hero h1 {
+        font-size: clamp(58px, 5vw, 72px);
+    }
+}
+
 @media (max-width: 1000px) {
 
     .service-grid {
@@ -768,7 +789,8 @@ footer p {
         max-width: 450px;
     }
 
-    .nav-menu {
+    .nav-menu,
+    .navbar nav {
         display: none;
     }
 
@@ -793,18 +815,46 @@ footer p {
 
     .navbar {
         padding: 12px 5%;
+        gap: 10px;
+    }
+
+    .navbar .logo {
+        min-width: 0;
+        font-size: 14px;
+        line-height: 1.2;
+    }
+
+    .navbar .logo-icon {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        margin-right: 8px;
+        font-size: 21px;
     }
 
     .nav-buttons .btn-outline {
         display: none;
     }
 
+    .nav-buttons .btn {
+        padding: 8px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
     .hero {
-        padding: 60px 5%;
+        min-height: auto;
+        padding: 48px 5%;
+        gap: 35px;
     }
 
     .hero h1 {
-        font-size: 42px;
+        font-size: clamp(34px, 10vw, 42px);
+    }
+
+    .hero p {
+        font-size: 15px;
+        margin-bottom: 24px;
     }
 
     .hero-buttons {
@@ -816,11 +866,26 @@ footer p {
         width: 100%;
     }
 
+    .hero-card {
+        padding: 28px;
+    }
+
+    .hero-stat {
+        gap: 22px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
     .service-grid {
         grid-template-columns: 1fr;
     }
 
     .section {
+        padding: 60px 5%;
+    }
+
+    .about-section,
+    .contact-section {
         padding: 60px 5%;
     }
 
@@ -839,6 +904,32 @@ footer p {
         padding: 20px;
     }
 
+    .module-container {
+        padding: 24px 14px !important;
+    }
+
+    .module-section {
+        padding: 20px !important;
+    }
+
+    .module-container [style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    .module-container input,
+    .module-container select,
+    .module-container textarea {
+        font-size: 16px;
+    }
+
+    .module-container h1 {
+        font-size: 30px;
+    }
+
+    .module-container table {
+        min-width: 620px;
+    }
+
     .auth-form-card {
         padding: 25px;
     }
@@ -852,4 +943,33 @@ footer p {
         flex-wrap: wrap;
     }
 
+}
+
+@media (max-width: 380px) {
+    .navbar .logo {
+        font-size: 12px;
+    }
+
+    .navbar .logo-icon {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+    }
+
+    .nav-buttons .btn {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 38px 4%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-card {
+        padding: 22px;
+    }
 }

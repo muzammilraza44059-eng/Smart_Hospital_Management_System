@@ -18,31 +18,46 @@ function appointmentReceiptPdf(array $details): string
         'Phone: ' . $details['phone'],
         'Email: ' . $details['email'],
         'Reason for visit: ' . $details['reason'],
-        'Appointment fee: Rs. ' . $details['amount'],
+        'Appointment fee: ' . $details['amount'],
         'Payment method: ' . $details['payment_method'],
     ];
     $pdf_lines = [];
     foreach ($lines as $line) {
         $line = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', (string)$line);
         $line = $line === false ? '' : $line;
+        $line = preg_replace('/[^\x20-\x7E]/', ' ', $line);
         foreach (explode("\n", wordwrap(str_replace(["\r", "\n"], ' ', $line), 88, "\n", true)) as $wrapped_line) {
             $pdf_lines[] = str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], $wrapped_line);
         }
     }
 
-    $content = "BT\n/F1 11 Tf\n50 790 Td\n14 TL\n";
-    foreach (array_slice($pdf_lines, 0, 48) as $line) {
-        $content .= '(' . $line . ") Tj\nT*\n";
+    $lines_per_page = 50;
+    $page_count = max(1, (int)ceil(count($pdf_lines) / $lines_per_page));
+    $page_contents = [];
+    for ($page = 0; $page < $page_count; $page++) {
+        $content = "BT\n/F1 11 Tf\n50 790 Td\n14 TL\n";
+        foreach (array_slice($pdf_lines, $page * $lines_per_page, $lines_per_page) as $line) {
+            $content .= '(' . $line . ") Tj\nT*\n";
+        }
+        $content .= "ET\n";
+        $page_contents[] = $content;
     }
-    $content .= "ET\n";
 
+    $kids = [];
+    for ($page = 0; $page < $page_count; $page++) {
+        $kids[] = (4 + $page * 2) . ' 0 R';
+    }
     $objects = [
         '<< /Type /Catalog /Pages 2 0 R >>',
-        '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+        '<< /Type /Pages /Kids [' . implode(' ', $kids) . '] /Count ' . $page_count . ' >>',
         '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
-        '<< /Length ' . strlen($content) . " >>\nstream\n" . $content . "endstream",
     ];
+    foreach ($page_contents as $page => $content) {
+        $page_object = 4 + $page * 2;
+        $content_object = $page_object + 1;
+        $objects[] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents ' . $content_object . ' 0 R >>';
+        $objects[] = '<< /Length ' . strlen($content) . " >>\nstream\n" . $content . "endstream";
+    }
     $pdf = "%PDF-1.4\n";
     $offsets = [0];
     foreach ($objects as $index => $object) {
@@ -197,7 +212,9 @@ function sendAppointmentConfirmationEmail(
     $appointment_time = date('h:i A', strtotime($appointment['appointment_time']));
     $patient_name = trim($appointment['patient_first_name'] . ' ' . $appointment['patient_last_name']);
     $doctor_name = 'Dr. ' . trim($appointment['doctor_first_name'] . ' ' . $appointment['doctor_last_name']);
-    $amount = number_format((float)$appointment['amount'], 2);
+    $amount = isset($appointment['amount']) && $appointment['amount'] !== null
+        ? 'Rs. ' . number_format((float)$appointment['amount'], 2)
+        : 'Not recorded';
     $appointment_status = (string)($appointment['appointment_status'] ?? 'pending');
     $is_confirmed = in_array($appointment_status, ['active', 'confirmed', 'completed'], true);
     $booking_status = ucfirst($appointment_status);
@@ -244,7 +261,7 @@ function sendAppointmentConfirmationEmail(
         'Booking status' => $booking_status,
         'Token number' => $token_number,
         'Reason for visit' => $appointment['reason_for_visit'],
-        'Appointment fee' => 'Rs. ' . $amount,
+        'Appointment fee' => $amount,
         'Payment method' => $payment_method,
         ];
         $html_rows = '';

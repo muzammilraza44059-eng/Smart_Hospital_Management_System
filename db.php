@@ -63,13 +63,48 @@ $conn->query(
         appointment_date DATE NOT NULL,
         appointment_time TIME NOT NULL,
         token_number INT NOT NULL,
-        appointment_status ENUM('pending', 'confirmed', 'completed', 'cancelled') DEFAULT 'pending',
+        appointment_status ENUM('pending', 'active', 'confirmed', 'completed', 'cancelled') DEFAULT 'pending',
+        appointment_type ENUM('general', 'professional') DEFAULT 'general',
+        appointment_fee DECIMAL(10, 2) NOT NULL DEFAULT 0,
+        payment_status ENUM('pending', 'paid') DEFAULT 'pending',
+        payment_method VARCHAR(50),
+        payment_date DATETIME,
         reason_for_visit TEXT,
         notes TEXT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (patient_id) REFERENCES users(id) ON DELETE CASCADE,
         FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE,
         UNIQUE KEY unique_appointment (doctor_id, appointment_date, appointment_time)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
+);
+
+// Add appointment tier/payment fields to databases created by older versions.
+$appointment_columns = [
+    'appointment_type' => "ADD COLUMN appointment_type ENUM('general', 'professional') DEFAULT 'general'",
+    'appointment_fee' => "ADD COLUMN appointment_fee DECIMAL(10, 2) NOT NULL DEFAULT 0",
+    'payment_status' => "ADD COLUMN payment_status ENUM('pending', 'paid') DEFAULT 'pending'",
+    'payment_method' => "ADD COLUMN payment_method VARCHAR(50)",
+    'payment_date' => "ADD COLUMN payment_date DATETIME",
+];
+foreach ($appointment_columns as $column_name => $alter_sql) {
+    $column_result = $conn->query("SHOW COLUMNS FROM appointments LIKE '" . $conn->real_escape_string($column_name) . "'");
+    if ($column_result && $column_result->num_rows === 0) {
+        $conn->query("ALTER TABLE appointments " . $alter_sql);
+    }
+}
+
+// Track appointment email attempts so notifications can be retried safely.
+$conn->query(
+    "CREATE TABLE IF NOT EXISTS appointment_email_log (
+        appointment_id INT UNSIGNED NOT NULL,
+        notification_type VARCHAR(30) NOT NULL,
+        recipient VARCHAR(255) NOT NULL,
+        status VARCHAR(30) NOT NULL DEFAULT 'sending',
+        last_attempt_at DATETIME NOT NULL,
+        last_sent_at DATETIME NULL,
+        PRIMARY KEY (appointment_id, notification_type),
+        CONSTRAINT fk_appointment_email_log_appointment
+            FOREIGN KEY (appointment_id) REFERENCES appointments(id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
 );
 

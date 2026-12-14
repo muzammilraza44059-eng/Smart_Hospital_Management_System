@@ -6,7 +6,12 @@ require_once __DIR__ . '/db.php';
 
 $error = '';
 $message = isset($_GET['registered']) ? 'Account created successfully. You can now log in.' : '';
-$module = preg_replace('/[^a-z]/', '', strtolower($_GET['module'] ?? ''));
+$requested_module = $_SERVER['REQUEST_METHOD'] === 'POST'
+    ? ($_POST['module'] ?? '')
+    : ($_GET['module'] ?? '');
+$module = is_string($requested_module)
+    ? preg_replace('/[^a-z]/', '', strtolower($requested_module))
+    : '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
@@ -23,10 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['user_name'] = $user['first_name'] . ' ' . $user['last_name'];
         $_SESSION['user_email'] = $user['email'];
         $_SESSION['user_role'] = $user['role'];
-        $destination = 'portal.php';
-        if ($module !== '') {
-            $destination .= '?module=' . rawurlencode($module);
-        }
+        $destination = $module === 'appointments' ? 'modules/appointments.php' : 'portal.php';
 
         header('Location: ' . $destination);
         exit;
@@ -159,6 +161,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- LOGIN FORM -->
 
             <form action="login.php" method="POST">
+                <?php if ($module !== ''): ?>
+                    <input type="hidden" name="module" value="<?php echo htmlspecialchars($module, ENT_QUOTES, 'UTF-8'); ?>">
+                <?php endif; ?>
 
 
                 <div class="form-group">

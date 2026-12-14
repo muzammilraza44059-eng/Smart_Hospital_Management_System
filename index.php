@@ -9,7 +9,7 @@
 
     <title>Smart Hospital Management System</title>
 
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="smart-hospital/assets/css/style.css">
 
 </head>
 

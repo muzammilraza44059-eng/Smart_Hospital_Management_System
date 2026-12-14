@@ -2,6 +2,7 @@
 session_start();
 require_once dirname(__DIR__) . '/db.php';
 require_once dirname(__DIR__) . '/auth.php';
+require_once dirname(__DIR__) . '/includes/appointment_email.php';
 
 requireLogin('../login.php');
 
@@ -14,11 +15,11 @@ $items = [];
 $authorized = false;
 
 if ($record_id > 0 && $type === 'appointment') {
-    $statement = $conn->prepare("SELECT a.id, a.patient_id, a.token_number, a.appointment_date, a.appointment_time, a.appointment_status, a.reason_for_visit, d.specialist, du.id AS doctor_user_id, du.first_name AS doctor_first_name, du.last_name AS doctor_last_name, pu.first_name AS patient_first_name, pu.last_name AS patient_last_name, pu.phone AS patient_phone, pu.email AS patient_email, ab.amount AS appointment_fee, ab.payment_status, ab.payment_method, ab.payment_date FROM appointments a JOIN doctors d ON d.id = a.doctor_id JOIN users du ON du.id = d.user_id JOIN users pu ON pu.id = a.patient_id LEFT JOIN billing ab ON ab.related_type = 'appointment' AND ab.related_id = a.id WHERE a.id = ? LIMIT 1");
+    $statement = $conn->prepare("SELECT a.id, a.patient_id, a.token_number, a.appointment_date, a.appointment_time, a.appointment_status, a.appointment_type, a.appointment_fee, a.payment_status, a.payment_method, a.payment_date, a.reason_for_visit, d.specialist, du.id AS doctor_user_id, du.first_name AS doctor_first_name, du.last_name AS doctor_last_name, pu.first_name AS patient_first_name, pu.last_name AS patient_last_name, pu.phone AS patient_phone, pu.email AS patient_email FROM appointments a JOIN doctors d ON d.id = a.doctor_id JOIN users du ON du.id = d.user_id JOIN users pu ON pu.id = a.patient_id WHERE a.id = ? LIMIT 1");
     $statement->bind_param('i', $record_id);
     $statement->execute();
     $receipt = $statement->get_result()->fetch_assoc();
-    $authorized = $receipt && $receipt['token_number'] !== null && in_array($receipt['appointment_status'], ['active', 'confirmed', 'completed'], true) && ($user_role === 'admin'
+    $authorized = $receipt && $receipt['token_number'] !== null && in_array($receipt['appointment_status'], ['pending', 'active', 'confirmed', 'completed'], true) && ($user_role === 'admin'
         || ($user_role === 'patient' && (int)$receipt['patient_id'] === $user_id)
         || ($user_role === 'doctor' && (int)$receipt['doctor_user_id'] === $user_id));
 } elseif ($record_id > 0 && $type === 'bed') {
@@ -88,6 +89,34 @@ if (!$authorized) {
     exit('Receipt not found.');
 }
 
+if ($type === 'appointment' && ($_GET['format'] ?? '') === 'pdf') {
+    $appointment_reference = 'AP-' . str_pad((string)$receipt['id'], 6, '0', STR_PAD_LEFT);
+    $pdf = appointmentReceiptPdf([
+        'patient' => $receipt['patient_first_name'] . ' ' . $receipt['patient_last_name'],
+        'id' => (int)$receipt['id'],
+        'reference' => $appointment_reference,
+        'doctor' => 'Dr. ' . $receipt['doctor_first_name'] . ' ' . $receipt['doctor_last_name'],
+        'specialty' => $receipt['specialist'],
+        'date' => date('M d, Y', strtotime($receipt['appointment_date'])),
+        'time' => date('h:i A', strtotime($receipt['appointment_time'])),
+        'status' => ucfirst($receipt['appointment_status']),
+        'token' => '#' . (int)$receipt['token_number'],
+        'phone' => $receipt['patient_phone'],
+        'email' => $receipt['patient_email'],
+        'reason' => $receipt['reason_for_visit'],
+        'amount' => $receipt['appointment_type'] === 'professional'
+            ? 'Rs. ' . number_format((float)$receipt['appointment_fee'], 2)
+            : 'Not applicable',
+        'payment_method' => $receipt['payment_method'] ?: 'Not paid',
+    ]);
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: attachment; filename="Appointment_' . $appointment_reference . '.pdf"');
+    header('Content-Length: ' . strlen($pdf));
+    header('Cache-Control: private, no-store');
+    echo $pdf;
+    exit;
+}
+
 $escape = static function ($value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 };
@@ -133,6 +162,7 @@ $escape = static function ($value): string {
 <body>
     <nav class="actions screen-only">
         <a href="javascript:history.back()">Back</a>
+        <?php if ($type === 'appointment'): ?><a href="receipt.php?type=appointment&amp;id=<?php echo $record_id; ?>&amp;format=pdf">Download PDF</a><?php endif; ?>
         <button type="button" onclick="window.print()">Print / Save PDF</button>
     </nav>
     <main class="slip">
@@ -157,9 +187,12 @@ $escape = static function ($value): string {
                 <div class="detail"><dt>Contact</dt><dd><?php echo $escape($receipt['patient_phone']); ?></dd></div>
                 <div class="detail"><dt>Email</dt><dd><?php echo $escape($receipt['patient_email']); ?></dd></div>
                 <div class="detail"><dt>Status</dt><dd><?php echo $escape(ucfirst($receipt['appointment_status'])); ?></dd></div>
-                <div class="detail"><dt>Appointment fee</dt><dd>Rs. <?php echo number_format((float)$receipt['appointment_fee'], 2); ?></dd></div>
-                <div class="detail"><dt>Payment</dt><dd><?php echo $escape(ucfirst($receipt['payment_status'] ?? 'pending')); ?><?php if ($receipt['payment_method']): ?> · <?php echo $escape($receipt['payment_method']); ?><?php endif; ?></dd></div>
-                <?php if ($receipt['payment_date']): ?><div class="detail"><dt>Paid on</dt><dd><?php echo date('M d, Y', strtotime($receipt['payment_date'])); ?></dd></div><?php endif; ?>
+                <div class="detail"><dt>Appointment tier</dt><dd><?php echo $escape(ucfirst($receipt['appointment_type'])); ?></dd></div>
+                <?php if ($receipt['appointment_type'] === 'professional'): ?>
+                    <div class="detail"><dt>Demo payment</dt><dd>Rs. <?php echo number_format((float)$receipt['appointment_fee'], 2); ?> · <?php echo $escape(ucfirst($receipt['payment_status'])); ?></dd></div>
+                    <div class="detail"><dt>Payment method</dt><dd><?php echo $escape($receipt['payment_method'] ?: 'Not recorded'); ?></dd></div>
+                    <?php if ($receipt['payment_date']): ?><div class="detail"><dt>Paid on</dt><dd><?php echo date('M d, Y h:i A', strtotime($receipt['payment_date'])); ?></dd></div><?php endif; ?>
+                <?php endif; ?>
             </dl>
             <section class="reason"><h2>Reason for visit</h2><p><?php echo $escape($receipt['reason_for_visit']); ?></p></section>
         <?php elseif ($type === 'bed'): ?>

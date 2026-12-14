@@ -35,22 +35,35 @@ function sendHospitalEmail(
     }
     require_once $autoload_path;
 
-    $configuration_path = 'C:\\xampp\\sendmail\\sendmail.ini';
+    $configuration_path = trim((string)getenv('HMS_SMTP_CONFIG'));
+    if ($configuration_path === '') {
+        $configuration_path = 'C:\\xampp\\sendmail\\sendmail.ini';
+    }
     $configuration = is_file($configuration_path)
         ? @parse_ini_file($configuration_path, false, INI_SCANNER_RAW)
         : false;
-    $smtp_host = is_array($configuration) ? trim((string)($configuration['smtp_server'] ?? '')) : '';
-    $smtp_port = is_array($configuration) ? (int)($configuration['smtp_port'] ?? 0) : 0;
-    $smtp_username = is_array($configuration) ? trim((string)($configuration['auth_username'] ?? '')) : '';
-    $smtp_password = is_array($configuration)
-        ? preg_replace('/\s+/', '', trim((string)($configuration['auth_password'] ?? '')))
-        : '';
+    $smtp_host = trim((string)(getenv('HMS_SMTP_HOST') ?: (is_array($configuration) ? ($configuration['smtp_server'] ?? '') : '')));
+    $smtp_port = (int)(getenv('HMS_SMTP_PORT') ?: (is_array($configuration) ? ($configuration['smtp_port'] ?? 0) : 0));
+    $smtp_username = trim((string)(getenv('HMS_SMTP_USERNAME') ?: (is_array($configuration) ? ($configuration['auth_username'] ?? '') : '')));
+    $smtp_password = trim((string)(getenv('HMS_SMTP_PASSWORD') ?: (is_array($configuration) ? ($configuration['auth_password'] ?? '') : '')));
+    $smtp_from = trim((string)(getenv('HMS_SMTP_FROM') ?: $smtp_username));
+    $smtp_from_name = trim((string)(getenv('HMS_SMTP_FROM_NAME') ?: 'Smart Hospital'));
+    if (strtolower($smtp_host) === 'smtp.gmail.com') {
+        $smtp_password = preg_replace('/\s+/', '', $smtp_password);
+    }
+    $smtp_encryption = strtolower(trim((string)getenv('HMS_SMTP_ENCRYPTION')));
+    if ($smtp_encryption === '') {
+        $smtp_encryption = $smtp_port === 465 ? 'ssl' : ($smtp_port === 587 ? 'tls' : 'none');
+    }
 
-    if ($smtp_host !== 'smtp.gmail.com'
-        || $smtp_port !== 587
-        || !filter_var($smtp_username, FILTER_VALIDATE_EMAIL)
-        || preg_match('/^[A-Za-z]{16}$/', $smtp_password) !== 1) {
-        logHospitalMailError('Gmail SMTP configuration is missing or invalid in ' . $configuration_path . '.');
+    if ($smtp_host === ''
+        || $smtp_port < 1
+        || $smtp_port > 65535
+        || $smtp_username === ''
+        || $smtp_password === ''
+        || !filter_var($smtp_from, FILTER_VALIDATE_EMAIL)
+        || !in_array($smtp_encryption, ['tls', 'ssl', 'none'], true)) {
+        logHospitalMailError('SMTP configuration is missing or invalid. Configure HMS_SMTP_HOST, HMS_SMTP_PORT, HMS_SMTP_USERNAME, HMS_SMTP_PASSWORD, and optionally HMS_SMTP_FROM, or set them in ' . $configuration_path . '.');
         return 'not_configured';
     }
 
@@ -61,10 +74,14 @@ function sendHospitalEmail(
         $mail->SMTPAuth = true;
         $mail->Username = $smtp_username;
         $mail->Password = $smtp_password;
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        if ($smtp_encryption === 'tls') {
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        } elseif ($smtp_encryption === 'ssl') {
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        }
         $mail->Port = $smtp_port;
         $mail->CharSet = PHPMailer::CHARSET_UTF8;
-        $mail->setFrom($smtp_username, 'Smart Hospital');
+        $mail->setFrom($smtp_from, $smtp_from_name);
         $mail->addAddress($recipient);
         $sender_domain = substr(strrchr($smtp_username, '@') ?: '', 1);
         if ($sender_domain !== '') {
