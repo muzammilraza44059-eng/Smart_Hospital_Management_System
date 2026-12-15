@@ -145,15 +145,15 @@
 
         <ul class="feature-list">
 
-            <li>âœ“ Centralized patient records</li>
+            <li>✓ Centralized patient records</li>
 
-            <li>âœ“ Efficient appointment management</li>
+            <li>✓ Efficient appointment management</li>
 
-            <li>âœ“ Digital medical records</li>
+            <li>✓ Digital medical records</li>
 
-            <li>âœ“ Hospital resource management</li>
+            <li>✓ Hospital resource management</li>
 
-            <li>âœ“ Secure healthcare information</li>
+            <li>✓ Secure healthcare information</li>
 
         </ul>
 
@@ -202,7 +202,7 @@
                 aria-label="Turn introduction video sound on"
                 aria-pressed="false"
             >
-                <span aria-hidden="true">ðŸ”‡</span>
+                <span aria-hidden="true">🔇</span>
                 <span data-video-sound-label>Turn sound on</span>
             </button>
         </div>
@@ -260,7 +260,7 @@
     </div>
 
     <p>
-        Â© 2026 Smart Hospital Management System.
+        © 2026 Smart Hospital Management System.
         All Rights Reserved.
     </p>
 

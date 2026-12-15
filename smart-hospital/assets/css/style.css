@@ -1112,3 +1112,70 @@ footer p {
         display: none;
     }
 }
+/* Landing page readability improvements */
+body {
+    font-size: 17px;
+}
+
+.nav-menu a,
+.navbar nav a {
+    font-size: 16px;
+}
+
+.btn {
+    font-size: 16px;
+}
+
+.badge,
+.section-label {
+    font-size: 14px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.75;
+}
+
+.hero-card p,
+.service-card p {
+    font-size: 16px;
+}
+
+.hero-stat small {
+    font-size: 14px;
+}
+
+.about-content p,
+.section-heading p,
+.video-section-heading p {
+    font-size: 18px;
+    line-height: 1.75;
+}
+
+.feature-list li {
+    font-size: 17px;
+}
+
+.support-details a {
+    font-size: 17px;
+}
+
+.video-player-footer {
+    font-size: 14px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .hero p {
+        font-size: 17px;
+    }
+
+    .about-content p,
+    .section-heading p,
+    .video-section-heading p {
+        font-size: 16px;
+    }
+}
