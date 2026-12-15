@@ -232,6 +232,104 @@ a {
     border: 1px solid #e7edf4;
 }
 
+/* ================= INTRODUCTION VIDEO ================= */
+
+.video-section {
+    padding: 90px 8%;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(23, 105, 170, 0.11), transparent 32%),
+        linear-gradient(135deg, #f2f8fd, #ffffff);
+}
+
+.video-section-heading {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.video-section-heading h2 {
+    margin-bottom: 16px;
+    font-size: clamp(34px, 4vw, 48px);
+    line-height: 1.15;
+}
+
+.video-section-heading h2 span {
+    color: #1769aa;
+}
+
+.video-section-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #657184;
+    font-size: 16px;
+}
+
+.video-player-card {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #dbe6ef;
+    border-radius: 24px;
+    box-shadow: 0 26px 80px rgba(25, 69, 104, 0.16);
+}
+
+.video-frame {
+    position: relative;
+    overflow: hidden;
+    background: #071827;
+    border-radius: 15px;
+}
+
+.professional-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #071827;
+}
+
+.video-sound-toggle {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+
+    background: rgba(7, 24, 39, 0.86);
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+}
+
+.video-sound-toggle:hover,
+.video-sound-toggle:focus-visible {
+    background: #1769aa;
+    outline: none;
+}
+
+.video-player-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 8px 2px;
+    color: #687487;
+    font-size: 12px;
+    font-weight: 600;
+}
+
 .medical-icon {
     width: 70px;
     height: 70px;
@@ -870,6 +968,21 @@ footer p {
         padding: 28px;
     }
 
+    .video-section {
+        padding: 70px 5%;
+    }
+
+    .video-player-card {
+        padding: 10px;
+        border-radius: 18px;
+    }
+
+    .video-sound-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 7px 10px;
+    }
+
     .hero-stat {
         gap: 22px;
         justify-content: center;
@@ -971,5 +1084,31 @@ footer p {
 
     .hero-card {
         padding: 22px;
+    }
+
+    .video-section {
+        padding: 60px 4%;
+    }
+
+    .video-section-heading {
+        margin-bottom: 28px;
+    }
+
+    .video-section-heading h2 {
+        font-size: 31px;
+    }
+
+    .video-player-card {
+        padding: 8px;
+    }
+
+    .video-player-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .video-sound-toggle [data-video-sound-label] {
+        display: none;
     }
 }

@@ -1,0 +1,7 @@
+.git
+.gitignore
+.vscode
+.env
+*.log
+crash.txt
+Smart_Hospital_Management_System.code-workspace

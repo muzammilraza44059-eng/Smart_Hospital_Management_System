@@ -43,4 +43,59 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     });
+
+    const video = document.getElementById("shms-introduction-video");
+    const soundToggle = document.querySelector("[data-video-sound-toggle]");
+
+    if (video && soundToggle) {
+        const soundIcon = soundToggle.querySelector("[aria-hidden='true']");
+        const soundLabel = soundToggle.querySelector("[data-video-sound-label]");
+
+        function updateSoundButton() {
+            const hasSound = !video.muted;
+            soundToggle.setAttribute("aria-pressed", String(hasSound));
+            soundToggle.setAttribute(
+                "aria-label",
+                hasSound
+                    ? "Turn introduction video sound off"
+                    : "Turn introduction video sound on"
+            );
+
+            if (soundIcon) {
+                soundIcon.textContent = hasSound ? "🔊" : "🔇";
+            }
+
+            if (soundLabel) {
+                soundLabel.textContent = hasSound ? "Turn sound off" : "Turn sound on";
+            }
+        }
+
+        soundToggle.addEventListener("click", function () {
+            const enableSound = video.muted;
+            video.muted = !enableSound;
+
+            if (enableSound) {
+                video.volume = 1;
+                video.play().then(function () {
+                    updateSoundButton();
+                }).catch(function () {
+                    video.muted = true;
+                    video.volume = 1;
+                    updateSoundButton();
+                    soundToggle.setAttribute(
+                        "aria-label",
+                        "The browser blocked video sound. Please try again."
+                    );
+                    if (soundLabel) {
+                        soundLabel.textContent = "Sound blocked";
+                    }
+                });
+            } else {
+                updateSoundButton();
+            }
+        });
+
+        video.addEventListener("volumechange", updateSoundButton);
+        updateSoundButton();
+    }
 });

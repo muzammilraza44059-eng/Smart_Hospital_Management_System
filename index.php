@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -89,14 +89,9 @@
 
 
     <div class="hero-card">
+        <div class="medical-icon">+</div>
 
-        <div class="medical-icon">
-            +
-        </div>
-
-        <h2>
-            Digital Healthcare
-        </h2>
+        <h2>Digital Healthcare</h2>
 
         <p>
             Manage appointments, medical records,
@@ -105,7 +100,6 @@
         </p>
 
         <div class="hero-stat">
-
             <div>
                 <strong>24/7</strong>
                 <small>Healthcare Access</small>
@@ -115,9 +109,7 @@
                 <strong>100%</strong>
                 <small>Digital Records</small>
             </div>
-
         </div>
-
     </div>
 
 </section>
@@ -153,18 +145,72 @@
 
         <ul class="feature-list">
 
-            <li>✓ Centralized patient records</li>
+            <li>âœ“ Centralized patient records</li>
 
-            <li>✓ Efficient appointment management</li>
+            <li>âœ“ Efficient appointment management</li>
 
-            <li>✓ Digital medical records</li>
+            <li>âœ“ Digital medical records</li>
 
-            <li>✓ Hospital resource management</li>
+            <li>âœ“ Hospital resource management</li>
 
-            <li>✓ Secure healthcare information</li>
+            <li>âœ“ Secure healthcare information</li>
 
         </ul>
 
+    </div>
+
+</section>
+
+
+<!-- ================= INTRODUCTION VIDEO ================= -->
+
+<section id="introduction" class="video-section">
+
+    <div class="video-section-heading">
+        <span class="section-label">SHMS INTRODUCTION</span>
+        <h2>
+            Experience <span>Smart Healthcare</span>
+            in Action
+        </h2>
+        <p>
+            Discover how SHMS brings patients, doctors, nurses and
+            administrators together in one professional digital platform.
+        </p>
+    </div>
+
+    <div class="video-player-card">
+        <div class="video-frame">
+            <video
+                id="shms-introduction-video"
+                class="professional-video"
+                src="smart-hospital/assets/video_SHMS.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+                preload="metadata"
+                aria-label="Smart Hospital Management System introduction video"
+            >
+                Your browser does not support HTML5 video.
+            </video>
+
+            <button
+                type="button"
+                class="video-sound-toggle"
+                data-video-sound-toggle
+                aria-label="Turn introduction video sound on"
+                aria-pressed="false"
+            >
+                <span aria-hidden="true">ðŸ”‡</span>
+                <span data-video-sound-label>Turn sound on</span>
+            </button>
+        </div>
+
+        <div class="video-player-footer">
+            <span>SHMS Product Introduction</span>
+            <span>Sound available on request</span>
+        </div>
     </div>
 
 </section>
@@ -214,14 +260,14 @@
     </div>
 
     <p>
-        © 2026 Smart Hospital Management System.
+        Â© 2026 Smart Hospital Management System.
         All Rights Reserved.
     </p>
 
 </footer>
 
 
-<script src="assets/js/script.js"></script>
+<script src="smart-hospital/assets/js/script.js"></script>
 
 </body>
 
