@@ -1,0 +1,8 @@
+1. PHP – Server-side programming language.
+2. MySQL – Database management system.
+3. Apache Server – Web server (through XAMPP).
+4. PHPMyAdmin – Database administration tool.
+5. XAMPP – Local development environment.
+6. verify-email.php
+7. email.php
+8. bed.php

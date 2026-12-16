@@ -12,6 +12,7 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     background: #f7fafc;
     color: #172033;
+    font-size: 20px;
     line-height: 1.6;
 }
 
@@ -33,7 +34,7 @@ a {
 }
 
 .logo {
-    font-size: 22px;
+    font-size: 26px;
 }
 
 .logo-icon {
@@ -86,7 +87,7 @@ a {
 .nav-menu a,
 .navbar nav a {
     color: #596579;
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 500;
 }
 
@@ -114,7 +115,7 @@ a {
 
     border-radius: 8px;
 
-    font-size: 14px;
+    font-size: 18px;
     font-weight: 600;
 
     border: none;
@@ -170,14 +171,14 @@ a {
 }
 
 .hero-content {
-    max-width: 650px;
+    max-width: 720px;
 }
 
 .badge,
 .section-label {
     display: inline-block;
 
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 700;
 
     letter-spacing: 1.5px;
@@ -188,7 +189,7 @@ a {
 }
 
 .hero h1 {
-    font-size: clamp(42px, 5vw, 68px);
+    font-size: clamp(54px, 5.6vw, 80px);
     line-height: 1.1;
 
     margin-bottom: 25px;
@@ -205,7 +206,7 @@ a {
 
     color: #657184;
 
-    font-size: 17px;
+    font-size: 21px;
 
     margin-bottom: 30px;
 }
@@ -249,7 +250,7 @@ a {
 
 .video-section-heading h2 {
     margin-bottom: 16px;
-    font-size: clamp(34px, 4vw, 48px);
+    font-size: clamp(42px, 4.2vw, 56px);
     line-height: 1.15;
 }
 
@@ -261,7 +262,7 @@ a {
     max-width: 650px;
     margin: 0 auto;
     color: #657184;
-    font-size: 16px;
+    font-size: 20px;
 }
 
 .video-player-card {
@@ -306,7 +307,7 @@ a {
     background: rgba(7, 24, 39, 0.86);
     color: #ffffff;
 
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
 
@@ -349,12 +350,13 @@ a {
 }
 
 .hero-card h2 {
+    font-size: 30px;
     margin-bottom: 10px;
 }
 
 .hero-card p {
     color: #687487;
-    font-size: 14px;
+    font-size: 18px;
 }
 
 .hero-stat {
@@ -367,13 +369,14 @@ a {
 .hero-stat strong {
     display: block;
 
-    font-size: 22px;
+    font-size: 26px;
 
     color: #1769aa;
 }
 
 .hero-stat small {
     color: #788394;
+    font-size: 16px;
 }
 
 
@@ -393,7 +396,7 @@ a {
 
 .section-heading h2,
 .about-content h2 {
-    font-size: 40px;
+    font-size: 48px;
     line-height: 1.2;
 
     margin-bottom: 15px;
@@ -450,19 +453,19 @@ a {
 
     border-radius: 12px;
 
-    font-size: 25px;
+    font-size: 29px;
 
     margin-bottom: 18px;
 }
 
 .service-card h3 {
-    font-size: 18px;
+    font-size: 22px;
     margin-bottom: 8px;
 }
 
 .service-card p {
     color: #727e8e;
-    font-size: 14px;
+    font-size: 18px;
 }
 
 
@@ -539,12 +542,12 @@ footer {
 }
 
 .footer-logo {
-    font-size: 20px;
+    font-size: 24px;
 }
 
 footer p {
     color: #aab4c1;
-    font-size: 13px;
+    font-size: 16px;
 }
 
 
@@ -580,7 +583,7 @@ footer p {
 }
 
 .auth-brand {
-    font-size: 22px;
+    font-size: 26px;
 }
 
 .auth-info .logo-icon {
@@ -599,7 +602,7 @@ footer p {
 }
 
 .auth-info-content h1 {
-    font-size: 48px;
+    font-size: 58px;
     line-height: 1.1;
 
     margin-bottom: 20px;
@@ -654,7 +657,7 @@ footer p {
     padding: 10px 12px;
     margin-bottom: 18px;
     border-radius: 6px;
-    font-size: 14px;
+    font-size: 18px;
 }
 
 .form-error {
@@ -678,7 +681,7 @@ footer p {
 }
 
 .form-heading h2 {
-    font-size: 32px;
+    font-size: 40px;
     margin-bottom: 5px;
 }
 
@@ -698,7 +701,7 @@ footer p {
 
     margin-bottom: 7px;
 
-    font-size: 14px;
+    font-size: 18px;
     font-weight: 600;
 
     color: #334155;
@@ -717,7 +720,7 @@ footer p {
 
     outline: none;
 
-    font-size: 14px;
+    font-size: 18px;
 
     font-family: inherit;
 
@@ -751,7 +754,7 @@ footer p {
 
     margin-bottom: 20px;
 
-    font-size: 13px;
+    font-size: 17px;
 }
 
 .form-options a,
@@ -779,7 +782,7 @@ footer p {
     margin: 25px 0;
 
     color: #94a3b8;
-    font-size: 12px;
+    font-size: 16px;
 }
 
 .auth-divider::before,
@@ -802,7 +805,7 @@ footer p {
 
     color: #687487;
 
-    font-size: 14px;
+    font-size: 18px;
 }
 
 .back-home {
@@ -814,7 +817,7 @@ footer p {
 
     color: #687487;
 
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .back-home:hover {
@@ -840,14 +843,13 @@ footer p {
 
     color: #687487;
 
-    font-size: 13px;
+    font-size: 16px;
 }
 
 
 /* ================= RESPONSIVE ================= */
 
 @media (min-width: 1200px) {
-    .hero,
     .about-section,
     .contact-section {
         padding-left: max(7%, calc((100vw - 1400px) / 2));
@@ -855,11 +857,19 @@ footer p {
     }
 
     .hero-card {
-        width: 390px;
+        width: 360px;
     }
 
     .hero h1 {
-        font-size: clamp(58px, 5vw, 72px);
+        font-size: clamp(54px, 5.6vw, 80px);
+    }
+
+    .hero-card h2 {
+        font-size: 30px;
+    }
+
+    .hero-buttons .btn {
+        font-size: 18px;
     }
 }
 
@@ -903,7 +913,7 @@ footer p {
     .mobile-logo {
         display: flex;
         margin-bottom: 30px;
-        font-size: 22px;
+        font-size: 24px;
     }
 
 }
@@ -918,7 +928,7 @@ footer p {
 
     .navbar .logo {
         min-width: 0;
-        font-size: 14px;
+        font-size: 18px;
         line-height: 1.2;
     }
 
@@ -936,7 +946,7 @@ footer p {
 
     .nav-buttons .btn {
         padding: 8px 10px;
-        font-size: 12px;
+        font-size: 16px;
         white-space: nowrap;
     }
 
@@ -947,11 +957,11 @@ footer p {
     }
 
     .hero h1 {
-        font-size: clamp(34px, 10vw, 42px);
+        font-size: clamp(42px, 11vw, 50px);
     }
 
     .hero p {
-        font-size: 15px;
+        font-size: 18px;
         margin-bottom: 24px;
     }
 
@@ -1004,7 +1014,7 @@ footer p {
 
     .section-heading h2,
     .about-content h2 {
-        font-size: 32px;
+        font-size: 40px;
     }
 
     footer {
@@ -1032,11 +1042,11 @@ footer p {
     .module-container input,
     .module-container select,
     .module-container textarea {
-        font-size: 16px;
+        font-size: 18px;
     }
 
     .module-container h1 {
-        font-size: 30px;
+        font-size: 36px;
     }
 
     .module-container table {
@@ -1060,7 +1070,7 @@ footer p {
 
 @media (max-width: 380px) {
     .navbar .logo {
-        font-size: 12px;
+        font-size: 16px;
     }
 
     .navbar .logo-icon {
@@ -1071,7 +1081,7 @@ footer p {
 
     .nav-buttons .btn {
         padding: 7px 8px;
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .hero {
@@ -1079,7 +1089,7 @@ footer p {
     }
 
     .hero h1 {
-        font-size: 32px;
+        font-size: 40px;
     }
 
     .hero-card {
@@ -1095,7 +1105,7 @@ footer p {
     }
 
     .video-section-heading h2 {
-        font-size: 31px;
+        font-size: 38px;
     }
 
     .video-player-card {
@@ -1112,70 +1122,208 @@ footer p {
         display: none;
     }
 }
-/* Landing page readability improvements */
-body {
-    font-size: 17px;
+/* ================= HOSPITAL MEDIA SHOWCASE ================= */
+.media-showcase {
+    display: grid;
+    grid-template-columns: minmax(175px, 0.68fr) minmax(0, 1.8fr) minmax(175px, 0.68fr);
+    align-items: center;
+    gap: clamp(18px, 2.5vw, 38px);
+    width: min(1500px, 100%);
+    margin: 0 auto;
 }
 
-.nav-menu a,
-.navbar nav a {
-    font-size: 16px;
+.hospital-gallery {
+    position: relative;
+    min-width: 0;
+    height: clamp(350px, 37vw, 520px);
+    overflow: hidden;
+    border-radius: 22px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
 }
 
-.btn {
-    font-size: 16px;
+.gallery-track {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: gallery-rise 42s linear infinite;
+    will-change: transform;
 }
 
-.badge,
-.section-label {
-    font-size: 14px;
+.gallery-right .gallery-track {
+    animation-name: gallery-fall;
+    animation-duration: 48s;
 }
 
-.hero p {
-    font-size: 19px;
-    line-height: 1.75;
+.gallery-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.hero-card p,
-.service-card p {
-    font-size: 16px;
+.gallery-card {
+    position: relative;
+    flex: 0 0 190px;
+    height: 190px;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgba(208, 229, 240, 0.9);
+    border-radius: 18px;
+    background: #e9f4f8;
+    box-shadow: 0 12px 30px rgba(28, 78, 108, 0.12);
 }
 
-.hero-stat small {
-    font-size: 14px;
+.gallery-card::after {
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(transparent, rgba(7, 31, 49, 0.72));
+    content: "";
+    pointer-events: none;
 }
 
-.about-content p,
-.section-heading p,
-.video-section-heading p {
-    font-size: 18px;
-    line-height: 1.75;
+.gallery-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s ease;
 }
 
-.feature-list li {
-    font-size: 17px;
+.gallery-card:hover img {
+    transform: scale(1.08);
+    filter: saturate(1.08);
 }
 
-.support-details a {
-    font-size: 17px;
+.gallery-card figcaption {
+    position: absolute;
+    z-index: 1;
+    right: 10px;
+    bottom: 12px;
+    left: 14px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
 }
 
-.video-player-footer {
-    font-size: 14px;
+.hospital-gallery:hover .gallery-track,
+.hospital-gallery:focus-within .gallery-track {
+    animation-play-state: paused;
 }
 
-footer p {
-    font-size: 14px;
-}
+@keyframes gallery-rise { to { transform: translateY(calc(-50% - 8px)); } }
+@keyframes gallery-fall { from { transform: translateY(calc(-50% - 8px)); } to { transform: translateY(0); } }
 
-@media (max-width: 600px) {
-    .hero p {
-        font-size: 17px;
+@media (max-width: 900px) {
+    .media-showcase {
+        grid-template-columns: minmax(130px, 0.65fr) minmax(0, 1.7fr) minmax(130px, 0.65fr);
+        gap: 14px;
     }
 
-    .about-content p,
-    .section-heading p,
-    .video-section-heading p {
-        font-size: 16px;
+    .hospital-gallery {
+        height: 350px;
+    }
+
+    .gallery-card {
+        flex-basis: 150px;
+        height: 150px;
+    }
+
+    .gallery-card figcaption {
+        bottom: 9px;
+        left: 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    .media-showcase {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .video-player-card {
+        order: 0;
+    }
+
+    .video-section-heading h2 {
+        font-size: clamp(40px, 9vw, 46px);
+    }
+
+    .gallery-left {
+        order: 1;
+    }
+
+    .gallery-right {
+        order: 2;
+    }
+
+    .hospital-gallery {
+        height: 148px;
+        border-radius: 16px;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    }
+
+    .gallery-track,
+    .gallery-right .gallery-track {
+        flex-direction: row;
+        gap: 12px;
+        animation: gallery-slide-left 48s linear infinite;
+    }
+
+    .gallery-right .gallery-track {
+        animation-name: gallery-slide-right;
+    }
+
+    .gallery-group {
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .gallery-card {
+        flex: 0 0 190px;
+        width: 190px;
+        height: 132px;
+        border-radius: 14px;
+    }
+
+    @keyframes gallery-slide-left { to { transform: translateX(calc(-50% - 6px)); } }
+    @keyframes gallery-slide-right { from { transform: translateX(calc(-50% - 6px)); } to { transform: translateX(0); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hospital-gallery {
+        height: auto;
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .gallery-track,
+    .gallery-right .gallery-track {
+        animation: none;
+        will-change: auto;
+    }
+
+    .gallery-group[aria-hidden="true"] {
+        display: none;
+    }
+
+    .gallery-card img {
+        transition: none;
+    }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+    .hospital-gallery {
+        height: 132px;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .gallery-track {
+        width: max-content;
     }
 }
